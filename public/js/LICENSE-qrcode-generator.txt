@@ -1,0 +1,4 @@
+qrcode-generator v2.0.4 - Copyright (c) 2009 Kazuhiko Arase
+Licencia MIT: http://www.opensource.org/licenses/mit-license.php
+Fuente: https://github.com/kazuhikoarase/qrcode-generator
+"QR Code" es marca registrada de DENSO WAVE INCORPORATED.

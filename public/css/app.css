@@ -1,0 +1,529 @@
+/* app.css - Estilos SaaS completos de IndustrialCare */
+:root {
+    --azul-900: #0b2a4a;
+    --azul-700: #12427a;
+    --azul-500: #2f6fde;
+    --azul-100: #e8f0fe;
+    --verde-bg: #dcfce7;
+    --verde-txt: #166534;
+    --amarillo-bg: #fef9c3;
+    --amarillo-txt: #854d0e;
+    --rojo-bg: #fee2e2;
+    --rojo-txt: #991b1b;
+    --gris-100: #f2f5f9;
+    --gris-200: #e5eaf2;
+    --gris-300: #d5dbe4;
+    --gris-600: #5b6676;
+    --texto: #16202e;
+    --fuente: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body.app {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--fuente);
+    color: var(--texto);
+    background: var(--gris-100);
+    line-height: 1.5;
+}
+
+/* Barra superior y navegación */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: .75rem clamp(1rem, 3vw, 2rem);
+    background: var(--azul-900);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(11, 42, 74, .18);
+}
+.topbar__izquierda { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+.topbar__marca { color: #fff; font-weight: 700; text-decoration: none; font-size: 1.2rem; letter-spacing: -.01em; }
+.topbar__nav { display: flex; align-items: center; gap: .35rem; }
+.nav-link {
+    color: rgba(255, 255, 255, .82);
+    text-decoration: none;
+    padding: .4rem .8rem;
+    border-radius: 5px;
+    font-size: .92rem;
+    font-weight: 500;
+    transition: background .15s, color .15s;
+}
+.nav-link:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.nav-link--activo { background: var(--azul-700); color: #fff; font-weight: 600; }
+
+.topbar__usuario { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.topbar__usuario form { margin: 0; }
+.topbar__nombre { font-size: .95rem; }
+
+.chip { padding: .15rem .6rem; font-size: .8rem; font-weight: 600; color: var(--azul-900); background: #cfe0ff; border-radius: 999px; }
+
+/* Contenedor principal */
+.contenido { max-width: 76rem; margin: 0 auto; padding: 1.75rem clamp(1rem, 3vw, 2rem); }
+.contenido--centro { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+
+/* Encabezados de sección */
+.cabecera-seccion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+}
+.cabecera-seccion h1 { margin: 0; font-size: 1.65rem; color: var(--azul-900); }
+
+/* Botones */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    padding: .5rem 1rem;
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--azul-900);
+    border: 1px solid transparent;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .15s;
+}
+.btn:hover { background: var(--azul-700); }
+.btn--secundario, .btn--claro {
+    color: var(--texto);
+    background: #fff;
+    border-color: var(--gris-300);
+}
+.btn--secundario:hover, .btn--claro:hover { background: var(--gris-100); }
+.btn--peligro { background: #b91c1c; color: #fff; }
+.btn--peligro:hover { background: #991b1b; }
+.btn--chico, .btn--sm { padding: .3rem .65rem; font-size: .82rem; }
+.btn--ghost { color: #fff; background: transparent; border: 1px solid rgba(255, 255, 255, .5); }
+.btn--ghost:hover { background: rgba(255, 255, 255, .12); }
+.btn:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--azul-500);
+    outline-offset: 2px;
+}
+
+/* Tarjetas */
+.tarjeta {
+    padding: 1.35rem;
+    background: #fff;
+    border: 1px solid var(--gris-300);
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, .04);
+    margin-bottom: 1.25rem;
+}
+.tarjeta h1, .tarjeta h2 { margin-top: 0; color: var(--azul-900); }
+.tarjeta--error { max-width: 28rem; text-align: center; }
+.error-codigo { margin: 0; font-size: 3.5rem; font-weight: 700; color: var(--azul-900); }
+.texto-suave { color: var(--gris-600); font-size: .92rem; }
+
+/* Alertas flash */
+.alerta {
+    padding: .85rem 1.1rem;
+    border-radius: 6px;
+    margin-bottom: 1.25rem;
+    font-weight: 500;
+    border-left: 4px solid var(--azul-500);
+    background: var(--azul-100);
+    color: var(--azul-900);
+}
+.alerta--exito { background: var(--verde-bg); color: var(--verde-txt); border-left-color: #16a34a; }
+.alerta--error { background: var(--rojo-bg); color: var(--rojo-txt); border-left-color: #dc2626; }
+
+/* Barra de filtros */
+.filtros, .form-filtros {
+    display: flex;
+    align-items: flex-end;
+    gap: .85rem;
+    flex-wrap: wrap;
+}
+.campo { display: flex; flex-direction: column; gap: .3rem; min-width: 11rem; flex: 1; }
+.campo label { font-size: .82rem; font-weight: 600; color: var(--gris-600); }
+.campo input, .campo select, .campo textarea {
+    width: 100%;
+    padding: .48rem .7rem;
+    font: inherit;
+    font-size: .92rem;
+    color: var(--texto);
+    background: #fff;
+    border: 1px solid var(--gris-300);
+    border-radius: 5px;
+}
+.filtros__acciones { display: flex; gap: .5rem; align-items: center; }
+
+/* Tablas */
+.tabla-envoltura { overflow-x: auto; }
+table, .tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .92rem;
+}
+table th, .tabla th {
+    text-align: left;
+    padding: .75rem .85rem;
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: var(--gris-600);
+    background: var(--gris-100);
+    border-bottom: 2px solid var(--gris-300);
+}
+table td, .tabla td {
+    padding: .75rem .85rem;
+    border-bottom: 1px solid var(--gris-200);
+    vertical-align: middle;
+}
+table tr:hover td, .tabla tr:hover td { background: #f8fafc; }
+
+/* Badges de estado y prioridad */
+.badge {
+    display: inline-block;
+    padding: .2rem .6rem;
+    font-size: .78rem;
+    font-weight: 600;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+.badge-verde { background: var(--verde-bg); color: var(--verde-txt); }
+.badge-amarillo { background: var(--amarillo-bg); color: var(--amarillo-txt); }
+.badge-rojo { background: var(--rojo-bg); color: var(--rojo-txt); }
+.badge-azul { background: var(--azul-100); color: var(--azul-900); }
+.badge-gris { background: var(--gris-200); color: var(--gris-600); }
+
+/* Acciones en tabla */
+.acciones { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
+.acciones form { margin: 0; display: inline; }
+
+/* Formularios de registro/edición */
+.grid-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+.campo--completo { grid-column: 1 / -1; }
+
+/* Ficha técnica y QR */
+.ficha-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+@media (max-width: 768px) {
+    .ficha-grid { grid-template-columns: 1fr; }
+}
+.qr-caja {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.25rem;
+    background: var(--gris-100);
+    border: 1px dashed var(--gris-300);
+    border-radius: 8px;
+}
+#qr-contenedor {
+    background: #fff;
+    padding: .75rem;
+    border-radius: 6px;
+    border: 1px solid var(--gris-300);
+    margin: .75rem 0;
+}
+
+@media print {
+    .topbar, .no-imprimir, .btn { display: none !important; }
+    body.app { background: #fff; }
+    .tarjeta { border: none; box-shadow: none; }
+}
+
+/* Vista móvil del código QR */
+/* ==========================================================================
+   Vista móvil del código QR (SaaS Industrial)
+   ========================================================================== */
+body.movil {
+    margin: 0;
+    background: #f1f5f9;
+    color: #0f172a;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+.movil__barra {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 0.9rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+}
+
+.movil__marca {
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+}
+
+.movil__barra a {
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: background 0.15s ease;
+}
+
+.movil__barra a:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.movil__contenido {
+    max-width: 520px;
+    margin: 1.25rem auto 2.5rem;
+    padding: 0 1rem;
+}
+
+.movil__tarjeta {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 1.35rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.movil__tarjeta h1 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 0.6rem;
+    letter-spacing: -0.02em;
+}
+
+.movil__tarjeta h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 0.75rem;
+}
+
+/* Badges / Pastillas de estado */
+body.movil .estado {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+body.movil .estado--ok {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+body.movil .estado--alerta {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+body.movil .estado--critico {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+body.movil .estado--neutro {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+}
+
+/* Lista de datos técnicos en cuadrícula limpia */
+body.movil dl.datos {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 0.55rem 0.75rem;
+    margin: 1rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid #f1f5f9;
+    font-size: 0.92rem;
+}
+
+body.movil dl.datos dt {
+    color: #64748b;
+    font-weight: 500;
+}
+
+body.movil dl.datos dd {
+    margin: 0;
+    color: #0f172a;
+    font-weight: 600;
+}
+
+/* Tarjeta interna de historial de mantenimientos */
+.mant {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    margin-top: 0.75rem;
+}
+
+.mant__titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: #0f172a;
+    margin-bottom: 0.25rem;
+}
+
+.mant__titulo span:last-child {
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 0.15rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.mant small {
+    color: #64748b;
+    font-size: 0.8rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.mant p {
+    margin: 0.3rem 0;
+    font-size: 0.88rem;
+    color: #334155;
+}
+
+.movil__mensaje {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1.25rem;
+    text-align: center;
+    color: #475569;
+    font-size: 0.95rem;
+}
+
+.movil__mensaje--error {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+}
+
+/* ==========================================================================
+   Mejoras visuales para Filtros, Badges y Tablas (Mantenimientos / Equipos)
+   ========================================================================== */
+.filtros__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 0.85rem;
+    align-items: end;
+}
+
+.filtros__acciones {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+}
+
+.tabla__acciones {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.estado {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.estado--ok { background: #dcfce7; color: #166534; }
+.estado--alerta { background: #fef3c7; color: #92400e; }
+.estado--critico { background: #fee2e2; color: #991b1b; }
+.estado--neutro { background: #f1f5f9; color: #475569; }
+
+/* ==========================================================================
+   Dashboard KPIs
+   ========================================================================== */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin: 0;
+}
+
+.kpi__etiqueta {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.kpi__valor {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.1;
+}
+
+.dashboard-cols {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 1rem;
+    align-items: start;
+}
+
+.encabezado-seccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+@media (max-width: 900px) {
+    .dashboard-cols {
+        grid-template-columns: 1fr;
+    }
+}
