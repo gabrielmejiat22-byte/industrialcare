@@ -1,0 +1,11 @@
+# IndustrialCare - Reglas de Apache (requiere mod_rewrite, activo por defecto en XAMPP)
+RewriteEngine On
+
+# 1) Bloquear acceso directo por URL a carpetas internas y archivos sensibles
+RewriteRule ^(config|core|models|controllers|views|database)(/|$) - [F,L]
+RewriteRule ^\.(env|git) - [F,L]
+
+# 2) Cualquier ruta que no sea un archivo/carpeta real (css, js, img) va al enrutador
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
